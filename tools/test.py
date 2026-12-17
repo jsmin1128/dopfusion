@@ -131,7 +131,7 @@ def main():
         all_checkpoints = [os.path.join(args.checkpoint, name) for name in all_checkpoints] 
         cfg.load_from = all_checkpoints
     else:
-        cfg.load_from = [args.checkpoint]
+        cfg.load_from = args.checkpoint
 
     if args.show or args.show_dir:
         cfg = trigger_visualization_hook(cfg, args)

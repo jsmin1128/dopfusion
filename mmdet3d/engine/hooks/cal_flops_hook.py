@@ -14,7 +14,7 @@ from mmcv.ops.modulated_deform_conv import ModulatedDeformConv2dPack
 from torch.nn import MultiheadAttention
 from mmcv.cnn.bricks.transformer import MultiheadAttention as MultiheadAttention_mmcv
 from mmdet.models.backbones.swin import WindowMSA, ShiftWindowMSA
-from thop import profile, clever_format, profile_acts
+from thop import profile, clever_format
 
 class AverageMeter(object):
     """Computes and stores the average and current value"""

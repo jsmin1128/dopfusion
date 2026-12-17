@@ -121,14 +121,14 @@ class VoxelNetFuse(SingleStage3DDetector):
                                     batch_size, points=points, img_features=img_feats,
                                     batch_input_metas=batch_input_metas,
                                     imgs=imgs)
-        if self.with_backbone:
+        if hasattr(self, "backbone") and self.backbone is not None:
             if isinstance(self.backbone, SECONDFuse):
                 x, points_misc = self.backbone(x, points=points, img_features=img_feats,
                                     batch_input_metas=batch_input_metas,
                                     imgs=imgs)
             else:
                 x = self.backbone(x)
-        if self.with_neck:
+        if hasattr(self, "neck") and self.neck is not None:
             x = self.neck(x)
         if isinstance(x, (torch.Tensor, SparseConvTensor)):
             x = [x]
