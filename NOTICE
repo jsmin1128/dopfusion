@@ -1,0 +1,35 @@
+DopFusion
+Copyright 2026 Jongseok Min
+
+This repository is a fork of MSSF (https://github.com/EricLiuhhh/MSSF)
+by Hongsi Liu, Jun Liu, Guangfeng Jiang, and Xin Jin.
+
+MSSF builds on MMDetection3D (https://github.com/open-mmlab/mmdetection3d),
+Copyright 2018-2019 Open-MMLab, licensed under the Apache License, Version 2.0.
+
+mmdet3d/evaluation/functional/kitti_utils/rotate_iou.py follows the CPU port in
+the View-of-Delft dataset devkit (https://github.com/tudelft-iv/view-of-delft-dataset),
+licensed under the Apache License, Version 2.0. The original code is from
+https://github.com/hongzhenwang/RRPN-revise (MIT License).
+
+DopFusion adds the following files and folders:
+  configs/dopfusion/
+  configs/mssf_pp/
+  mmdet3d/models/dopfusion/
+  tools/dataset_converters/prepare_tj4d.py
+  tools/dataset_converters/convert_tj4d_7ch.py
+  motion_labels/
+  evaluation/
+  reproduce/
+  docs/
+  README.md, README_ko.md, LICENSE, NOTICE, .gitignore
+
+DopFusion changes these MSSF files:
+  mmdet3d/__init__.py
+  mmdet3d/models/__init__.py
+  mmdet3d/models/detectors/voxelnet_fuse.py
+  mmdet3d/engine/hooks/cal_flops_hook.py
+  mmdet3d/evaluation/functional/kitti_utils/rotate_iou.py
+  tools/test.py
+
+The MSSF README files are kept as README_MSSF.md and README_MSSF_zh-CN.md.
