@@ -22,6 +22,7 @@ DopFusion adds the following files and folders:
   evaluation/
   reproduce/
   docs/
+  requirements/
   README.md, README_ko.md, LICENSE, NOTICE, .gitignore
 
 DopFusion changes these MSSF files:
