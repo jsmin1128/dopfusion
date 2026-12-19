@@ -1,6 +1,5 @@
 """Table 4 and Section IV-D: Moving AP on the VoD validation set, with its checks."""
 import argparse
-import math
 import os.path as osp
 import statistics
 import sys
@@ -146,9 +145,6 @@ def main():
                      for o in DOPFUSION for b in BASELINE]
             print(f'  {ap} {k}: DopFusion ahead in {sum(d > 0 for d in diffs)} of {len(diffs)}, '
                   f'smallest margin {min(diffs):+.2f}')
-    n = len(DOPFUSION)
-    print(f'  all nine ahead: one-sided exact Mann-Whitney p = 1/{math.comb(2 * n, n)} '
-          f'= {1 / math.comb(2 * n, n):.2f}')
 
 
 if __name__ == '__main__':
