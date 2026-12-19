@@ -4,6 +4,12 @@ Copyright 2026 Jongseok Min
 This repository is a fork of MSSF (https://github.com/EricLiuhhh/MSSF)
 by Hongsi Liu, Jun Liu, Guangfeng Jiang, and Xin Jin.
 
+MSSF has no license yet. The owner of the MSSF repository supports releasing
+the DopFusion code together with MSSF, with attribution, while the MSSF
+license is under review:
+https://github.com/EricLiuhhh/MSSF/issues/5#issuecomment-7159588667
+The MSSF code in this repository will follow that license once it is published.
+
 MSSF builds on MMDetection3D (https://github.com/open-mmlab/mmdetection3d),
 Copyright 2018-2019 Open-MMLab, licensed under the Apache License, Version 2.0.
 

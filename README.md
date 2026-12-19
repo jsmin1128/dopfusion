@@ -156,6 +156,10 @@ This work was supported by Korea Institute for Advancement of Technology (KIAT) 
 ## License
 
 The code added by DopFusion is released under the [Apache License 2.0](LICENSE). This repository
-is a fork of MSSF, which builds on MMDetection3D (Apache License 2.0). [NOTICE](NOTICE) lists what
-DopFusion adds and changes. The architecture figure is Fig. 1 of the paper, published under
-CC BY 4.0. The datasets are not part of this repository and keep their own licenses.
+is a fork of MSSF, which builds on MMDetection3D (Apache License 2.0). MSSF has no license yet.
+The owner of the MSSF repository supports releasing this code together with MSSF, with
+attribution, while its license is under review ([issue comment](https://github.com/EricLiuhhh/MSSF/issues/5#issuecomment-7159588667)).
+The MSSF code in this repository will follow that license once it is published.
+[NOTICE](NOTICE) lists what DopFusion adds and changes. The architecture figure is Fig. 1 of the
+paper, published under CC BY 4.0. The datasets are not part of this repository and keep their own
+licenses.
