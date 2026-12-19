@@ -11,7 +11,7 @@ import torch
 from mmengine import load
 
 from mmdet3d.models.dopfusion.motion_label_transforms import (CLASSES, SPEED_CAP,
-                                                             associate)
+                                                              associate)
 from mmdet3d.structures import LiDARInstance3DBoxes
 
 SCORE_THR = 0.1
@@ -60,7 +60,7 @@ class OfficialFilter:
         xyz = pred.bboxes_3d.tensor.numpy()[:, :3]
         scores = pred.scores_3d.numpy()
         for b, s, bbox, bcam in zip(res['box3d_lidar'], res['scores'], res['bbox'],
-                                     res['box3d_camera']):
+                                    res['box3d_camera']):
             cand = np.where((np.abs(xyz - b[:3]).max(1) < 1e-4)
                             & (np.abs(scores - s) < 1e-6) & ~valid)[0]
             valid[cand[0]] = True
@@ -136,11 +136,14 @@ def iou3d(a, b):
     return LiDARInstance3DBoxes.overlaps(a, b, mode='iou').numpy()
 
 
-# Detections that pass the filter of the official evaluation code (image projection and
-# point-cloud range) with a score of at least SCORE_THR are assigned greedily by score,
-# one to one, to ground truth of their class at IOU_THR. Each ground-truth box takes the
-# label of the annotation of its class within MATCH_THR.
 def match_frame(sample, filt, labels):
+    """Match the detections of one frame to its ground truth.
+
+    Detections that pass the filter of the official evaluation code (image projection and
+    point-cloud range) with a score of at least SCORE_THR are assigned greedily by score,
+    one to one, to ground truth of their class at IOU_THR. Each ground-truth box takes the
+    label of the annotation of its class within MATCH_THR.
+    """
     fid = Path(sample.metainfo['lidar_path']).stem
     pred = sample.pred_instances_3d
     boxes = pred.bboxes_3d.tensor.numpy()[:, :7].astype(np.float64)

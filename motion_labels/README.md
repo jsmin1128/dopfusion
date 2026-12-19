@@ -2,16 +2,17 @@
 
 VoD has no velocity annotation. These scripts derive a planar velocity and a motion-state label
 (moving, static or unknown) for every annotated object from the official 3D boxes and their track
-ids, as described in Section III-D of the paper. DopFusion uses them to train its motion-state and
-velocity outputs, and `evaluation/` uses them for Moving AP and the velocity metrics.
+ids, as described in Section III-D of the paper. DopFusion uses them in training (the radial
+velocity it outputs is read from the Doppler and needs no labels), and `evaluation/` uses them for
+Moving AP and the velocity and motion-state metrics.
 
 ## Inputs
 
 | Input | Where it comes from |
 |---|---|
 | `view_of_delft_PUBLIC/` | VoD detection release. The scripts read `lidar/training/pose`, `lidar/training/calib`, `radar_5frames/training/calib` and `radar_5frames/ImageSets`. |
-| Labels with track ids | `label_2_with_track_ids.zip`, released separately by the VoD team, with the track id in the second (truncation) column. Unpack it to its own folder; the detection data keep the released `lidar/training/label_2`. |
-| VoD prediction set | `v1.0-trainval/` of the VoD prediction release (nuScenes format). It provides one timestamp per frame. |
+| Labels with track ids | `label_2_with_track_ids.zip`, released separately by the VoD team, with the track id in the second (truncation) column. Unpack it to its own folder, where it holds `label_2/`; the detection data keep the released `lidar/training/label_2`. |
+| VoD prediction set | `vod_official/v1.0-trainval/` of the VoD prediction release (nuScenes format). `build_frame_timestamps.py` matches its ego poses to the VoD frames to give every frame a timestamp. |
 
 See [docs/data.md](../docs/data.md) for how to request the data.
 
@@ -20,10 +21,10 @@ See [docs/data.md](../docs/data.md) for how to request the data.
 ```bash
 python motion_labels/build_frame_timestamps.py \
     --vod-root /path/to/view_of_delft_PUBLIC \
-    --prediction-root /path/to/view_of_delft_prediction/v1.0-trainval
+    --prediction-root /path/to/vod_official/v1.0-trainval
 python motion_labels/generate_labels.py \
     --vod-root /path/to/view_of_delft_PUBLIC \
-    --track-labels /path/to/label_2_with_track_ids
+    --track-labels /path/to/label_2_with_track_ids/label_2
 ```
 
 Both write to `data/vod_motion_labels/`, where the configs expect the labels. No GPU is needed.
@@ -55,7 +56,7 @@ paper reports these values.
 - A track is a (clip, track id) pair, followed in the odometry frame of the pose files.
   `odomToCamera` maps camera to odometry coordinates, despite its name.
 - The window of frame f is the run of consecutive observations of the track within f ± 5 frames.
-  It ends at a frame where the object is not annotated, at a masked frame, and at a timestamp gap
+  It ends at a frame where the object is not annotated, at a masked frame, or at a timestamp gap
   larger than 0.15 s.
 - With at least 7 observations in the window, the velocity is the component-wise median of the
   displacement rates of all observation pairs at least 5 frames apart (Theil–Sen). With fewer, the
@@ -64,8 +65,8 @@ paper reports these values.
   without a velocity.
 - The first 10 frames of every clip and frames without a pose are masked: their objects get no
   velocity and are not used in other windows.
-- The velocity metrics skip objects whose derived speed exceeds 10 m/s (pedestrian), 15 m/s (cyclist)
-  or 30 m/s (car). The motion labels keep them.
+- Objects whose derived speed exceeds 10 m/s (pedestrian), 15 m/s (cyclist) or 30 m/s (car) are
+  ignored in training and skipped by the velocity metrics. The label files keep them.
 
 ## Output
 
@@ -79,4 +80,4 @@ paper reports these values.
 | `_summary.json` | Rule parameters and counts. |
 
 The training pipeline (`LoadMotionLabels` in `mmdet3d/models/dopfusion/motion_label_transforms.py`)
-matches each ground-truth box to a label of the same class within 1 m.
+matches each ground-truth box, one to one, to a label of the same class within 1 m.

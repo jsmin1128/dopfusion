@@ -39,4 +39,6 @@ DopFusion changes these MSSF files:
   mmdet3d/evaluation/functional/kitti_utils/rotate_iou.py
   tools/test.py
 
+DopFusion removes the compiled Python files (.pyc) tracked in the MSSF repository.
+
 The MSSF README files are kept as README_MSSF.md and README_MSSF_zh-CN.md.

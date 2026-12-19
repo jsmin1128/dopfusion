@@ -31,7 +31,7 @@ def parse_args():
     parser.add_argument('--vod-root', required=True,
                         help='view_of_delft_PUBLIC folder (reads lidar/training/pose)')
     parser.add_argument('--prediction-root', required=True,
-                        help='v1.0-trainval folder of the VoD prediction set')
+                        help='vod_official/v1.0-trainval folder of the VoD prediction release')
     parser.add_argument('--out', default='data/vod_motion_labels/frame_timestamps.json')
     return parser.parse_args()
 

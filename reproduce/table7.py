@@ -112,7 +112,6 @@ def main():
         + ', '.join(f'{c} {ro[reg]["AP11"][c] - rb[reg]["AP11"][c]:+.2f}' for c in CLASSES) + ')'
         for reg in ('EAA', 'DCA')))
 
-    # Checkpoint selection within the reproduction run (official AP11).
     r1o, r1b = ours_runs[0].official, base_runs[0].official
     reported, base_sel = best_by_ap40_sum(r1o), best_by_ap40_sum(r1b)
     print(f'\nDopFusion epoch {reported} against every epoch of the first baseline run (AP11)')
@@ -135,7 +134,7 @@ def main():
         for r in runs:
             a11 = [r.official[e]['DCA']['AP11']['Cyclist'] for e in BAND]
             a40 = [r.official[e]['DCA']['AP40']['Cyclist'] for e in BAND]
-            print(f'  ' + ' '.join(f'{x:.2f}' for x in a11)
+            print('  ' + ' '.join(f'{x:.2f}' for x in a11)
                   + f'  | AP11 {min(a11):.2f}-{max(a11):.2f}, AP40 span {max(a40) - min(a40):.2f}')
     all11 = [r.official[e]['DCA']['AP11']['Cyclist'] for r in ours_runs for e in BAND]
     all40 = [r.official[e]['DCA']['AP40']['Cyclist'] for r in ours_runs for e in BAND]
@@ -152,7 +151,6 @@ def main():
                 print(f'  {name} run {runs.index(r) + 1} {reg}: epochs {a}-{b} AP11 {s11:.2f}, '
                       f'AP40 {s40:.2f}')
 
-    # Seeds: band mean of each run.
     print('\nSeed pairings (band mean per run)')
     for k in ('strict EAA', 'strict DCA', 'off EAA', 'off DCA'):
         diffs = [mean(v[k] for v in o.checkpoints()) - mean(v[k] for v in b.checkpoints())
@@ -165,7 +163,6 @@ def main():
               + ', '.join(f'{s["EAA"]["AP11"]["mAP"]:.2f}' for s in sel) + '; DCA '
               + ', '.join(f'{s["DCA"]["AP11"]["mAP"]:.2f}' for s in sel))
 
-    # Matcher with every annotation as a positive against the official code.
     print('\nMatcher with every annotation as a positive against the official evaluation code')
     every = {id(r): [evaluate(f, None) for f in r.records] for r in ours_runs + base_runs}
     for reg in ('EAA', 'DCA'):

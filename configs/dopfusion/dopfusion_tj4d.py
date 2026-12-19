@@ -156,7 +156,7 @@ model = dict(
         allowed_border=0,
         pos_weight=-1,
         debug=False),
-    # Stage-1 decoding. For the candidates of the second stage, score_thr,
+    # Stage 1 decoding. For the candidates of the second stage, score_thr,
     # nms_pre, nms_thr and max_num are replaced by the proposal settings below.
     test_cfg=dict(
         use_rotate_nms=True,

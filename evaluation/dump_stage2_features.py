@@ -1,5 +1,8 @@
-"""Save the predictions of one checkpoint with the trunk features g and the physical prior of every
-detection (Section III-B), the input of velocity_motion_state.py."""
+"""Save the predictions of one checkpoint with the refinement features of every detection.
+
+Each detection keeps its trunk features g and its physical prior vector (Section III-B). The
+output is the input of velocity_motion_state.py.
+"""
 import argparse
 import os
 import os.path as osp

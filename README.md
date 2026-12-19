@@ -15,8 +15,9 @@ This repository contains the code of the paper:
 
 <p align="center"><img src="docs/images/demo.gif" alt="DopFusion on a VoD validation clip" width="830"></p>
 
-DopFusion on a clip of the VoD validation set. Each box shows the class and the radial speed of the
-object, in orange if it is moving and in gray if it is static. Faces and license plates are blurred.
+DopFusion on a clip of the VoD validation set. Boxes are orange for moving objects and gray for
+static ones. A moving object with radar points in its box is labeled with its radial speed, every
+other box with its class. Faces and license plates are blurred.
 
 ## Method
 
@@ -24,7 +25,7 @@ object, in orange if it is moving and in gray if it is static. Faces and license
 
 The first stage is MSSF-PP with a motion scorer that adds a learned motion score to every radar
 point before the pillar encoder. The second stage refines each proposal from three inputs: the radar
-points of the candidate, motion-compensated with their Doppler; a vector of occupancy, Doppler, and
+points of the proposal, motion-compensated with their Doppler; a vector of occupancy, Doppler, and
 geometry statistics; and image and BEV features sampled by grid cross-attention. The radial velocity
 is read out from the Doppler of the points in closed form, and the motion state comes from a small
 head anchored on the 90th-percentile Doppler magnitude. The figure is Fig. 1 of the paper
@@ -32,17 +33,20 @@ head anchored on the 90th-percentile Doppler magnitude. The figure is Fig. 1 of 
 
 ## Results
 
-The numbers are those of the paper. The MSSF rows are the values published by MSSF.
+The numbers are those of the paper. In the first two tables, the MSSF rows are the values published
+by MSSF.
 
-VoD validation set, AP11 (%) over the entire annotated area (EAA) and the driving corridor (DC):
+VoD validation set, AP11 (%) over the entire annotated area (EAA) and the driving corridor area
+(DCA):
 
-| Method | EAA Car | EAA Ped. | EAA Cyc. | EAA mAP | DC Car | DC Ped. | DC Cyc. | DC mAP |
+| Method | EAA Car | EAA Ped. | EAA Cyc. | EAA mAP | DCA Car | DCA Ped. | DCA Cyc. | DCA mAP |
 |---|---|---|---|---|---|---|---|---|
 | MSSF-V | 52.53 | 51.58 | 75.77 | 59.96 | 89.08 | 66.78 | 88.10 | 81.32 |
 | MSSF-PP | 60.96 | 51.28 | 77.69 | 63.31 | 90.60 | 60.39 | 88.35 | 79.78 |
 | DopFusion | 61.59 | 51.85 | 76.73 | 63.39 | 90.70 | 61.46 | 94.88 | 82.35 |
 
-TJ4DRadSet test split, AP40 (%):
+TJ4DRadSet test split, AP40 (%) for objects within 70 m (moderate level). The class columns are
+3D AP:
 
 | Method | Car | Ped. | Cyc. | Truck | 3D mAP | BEV mAP |
 |---|---|---|---|---|---|---|
@@ -50,9 +54,10 @@ TJ4DRadSet test split, AP40 (%):
 | MSSF-PP | 52.04 | 35.11 | 55.72 | 24.14 | 41.75 | 48.41 |
 | DopFusion | 56.07 | 35.50 | 57.18 | 24.17 | 43.23 | 50.01 |
 
-Moving AP on the VoD validation set (%): the AP over moving objects, with static and unlabeled
-objects as don't-care. MSSF does not report this metric, so the MSSF-PP rows are our reproduction.
-The mean is over epochs 32 to 40 of three seeds.
+Moving AP on the VoD validation set (%), over the entire annotated area: the AP over moving
+objects, with static objects and objects without a motion label as don't-care. MSSF does not
+report this metric, so the MSSF-PP rows are our reproduction. "Reported" is the DopFusion
+checkpoint of the first table, and the mean is over epochs 32 to 40 of three seeds.
 
 | Method | Checkpoints | AP11 | AP40 |
 |---|---|---|---|
@@ -61,8 +66,9 @@ The mean is over epochs 32 to 40 of three seeds.
 | MSSF-PP | mean of 27 | 58.71 | 58.27 |
 | DopFusion | mean of 27 | 63.07 | 62.47 |
 
-On VoD, the radial velocity has a speed error of 0.41 m/s, and the motion state separates moving
-from static cars and pedestrians with a within-class AUC of 0.980.
+On VoD, the radial velocity has a speed error of 0.41 m/s on objects moving at 1 m/s or more, and
+the motion state separates moving from static cars and pedestrians with a within-class AUC of
+0.980.
 
 ## Getting started
 
@@ -82,11 +88,11 @@ python tools/test.py configs/dopfusion/dopfusion_vod.py \
 The DopFusion code is in these folders:
 
 ```
-configs/dopfusion/          DopFusion configs; ablation/ holds the variants of Table 6
+configs/dopfusion/          DopFusion configs; ablation/ holds the variants of Section IV-F
 configs/mssf_pp/            MSSF-PP baseline configs
 mmdet3d/models/dopfusion/   model
 tools/dataset_converters/   prepare_tj4d.py and convert_tj4d_7ch.py for TJ4DRadSet
-motion_labels/              velocity and motion labels derived from the VoD annotations
+motion_labels/              scripts that derive velocity and motion labels from the VoD annotations
 evaluation/                 strict-IoU AP, Moving AP, velocity and motion state
 reproduce/                  one script per table of the paper
 docs/                       installation, data, training and testing
@@ -158,7 +164,7 @@ This work was supported by Korea Institute for Advancement of Technology (KIAT) 
 The code added by DopFusion is released under the [Apache License 2.0](LICENSE). This repository
 is a fork of MSSF, which builds on MMDetection3D (Apache License 2.0). MSSF has no license yet.
 The owner of the MSSF repository supports releasing this code together with MSSF, with
-attribution, while its license is under review ([issue comment](https://github.com/EricLiuhhh/MSSF/issues/5#issuecomment-7159588667)).
+attribution, while the MSSF license is under review ([issue comment](https://github.com/EricLiuhhh/MSSF/issues/5#issuecomment-7159588667)).
 The MSSF code in this repository will follow that license once it is published.
 [NOTICE](NOTICE) lists what DopFusion adds and changes. The architecture figure is Fig. 1 of the
 paper, published under CC BY 4.0. The datasets are not part of this repository and keep their own

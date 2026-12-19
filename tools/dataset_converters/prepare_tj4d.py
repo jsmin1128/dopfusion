@@ -1,5 +1,8 @@
-"""Arrange a TJ4DRadSet copy in the data/tj4d layout read by tools/create_data.py
-(calib, image_2, label_2 and ImageSets are linked, not copied)."""
+"""Arrange a TJ4DRadSet copy in the data/tj4d layout read by tools/create_data.py.
+
+The radar files get the compensated radial velocity as a ninth channel. The folders calib,
+image_2, label_2 and ImageSets are linked, not copied.
+"""
 import argparse
 import os
 import os.path as osp

@@ -1,5 +1,7 @@
-"""Convert TJ4DRadSet radar points (training/velodyne_reduced of tools/create_data.py, N x 9) to
-the 7-channel layout of the VoD configs."""
+"""Convert TJ4DRadSet radar points to the 7-channel layout of the VoD configs.
+
+The input is training/velodyne_reduced written by tools/create_data.py (N x 9).
+"""
 import argparse
 import os
 import os.path as osp

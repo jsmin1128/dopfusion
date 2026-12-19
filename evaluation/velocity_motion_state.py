@@ -27,8 +27,8 @@ SEED = 0
 N_BOOT = 2000
 
 
-# Radar statistics of a box.
 def load_points(radar_dir, frame):
+    """Radar points of one frame inside POINT_RANGE."""
     pts = np.fromfile(osp.join(radar_dir, f'{frame}.bin'), dtype=np.float32).reshape(-1, 7)
     r = POINT_RANGE
     keep = ((pts[:, 0] >= r[0]) & (pts[:, 0] <= r[3]) & (pts[:, 1] >= r[1])
@@ -76,8 +76,8 @@ def box_statistics(frames, items, radar_dir):
     return readout, p90
 
 
-# Samples: detections assigned to a labeled ground-truth box.
 def samples(frames, radar_dir, features=None):
+    """Detections assigned to a labeled ground-truth box, with their radar statistics."""
     feats = {f['frame']: f for f in features} if features is not None else None
     S = defaultdict(list)
     items = []
@@ -118,9 +118,10 @@ def velocity_mask(S):
 
 
 # Post-hoc heads (Section III-D): Adam, learning rate 1e-2, weight decay 1e-2 on the residual,
-# 300 full-batch epochs, epoch chosen on 10% of the training frames held out.
+# 300 full-batch epochs; the epoch, checked every 25, is chosen on 10% of the training frames
+# held out.
 class MotionHead(nn.Module):
-    """Eq. (8): alpha * p90 + beta + f_mov(g); without the anchor, beta + f_mov(g).
+    """Logit of Eq. (8): alpha * p90 + beta + f_mov(g); without the anchor, beta + f_mov(g).
 
     f_mov is linear by default; ``hidden`` adds ReLU layers (head capacity, Section IV-E).
     Its last layer starts at zero, so every head starts from beta (+ alpha * p90).
@@ -233,7 +234,6 @@ def balanced_threshold(y, s):
     return best[1]
 
 
-# Metrics.
 def velocity_errors(v, v_gt, speed, boxes):
     """Speed, vector, line-of-sight and tangential absolute errors (m/s) per object."""
     u = line_of_sight(boxes)
@@ -492,7 +492,6 @@ def report(features_dir, baseline_dir, labels='data/vod_motion_labels',
                                V['p90'][clean_m].astype(float))
     print(f'  clean subset: AUC {clean_mot["mean"]["roc"]:.3f}, speed error '
           f'{e_read["speed"][clean_v].mean():.3f} (n = {clean_v.sum()})')
-
 
 
 def main():

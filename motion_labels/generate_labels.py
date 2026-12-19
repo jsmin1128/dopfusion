@@ -41,7 +41,7 @@ def parse_args():
     parser.add_argument('--vod-root', required=True,
                         help='view_of_delft_PUBLIC folder (pose, calibration, ImageSets)')
     parser.add_argument('--track-labels', required=True,
-                        help='folder of the VoD labels with track ids (label_2_with_track_ids.zip)')
+                        help='label_2 folder of label_2_with_track_ids.zip (VoD labels with track ids)')
     parser.add_argument('--timestamps', default='data/vod_motion_labels/frame_timestamps.json',
                         help='output of build_frame_timestamps.py')
     parser.add_argument('--out', default='data/vod_motion_labels')

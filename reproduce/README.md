@@ -2,24 +2,27 @@
 
 Each script prints one table of the paper, or the numbers of one analysis in the text, computed
 from your own training runs. Train the runs as described in
-[docs/train_and_test.md](../docs/train_and_test.md), then save the detections of the final band
-(epochs 32 to 40) of every run:
+[docs/train_and_test.md](../docs/train_and_test.md), then save the detections of the band of
+epochs 32 to 40 of every run:
 
 ```bash
 python evaluation/predict_checkpoints.py CONFIG work_dirs/RUN
 ```
 
-The scripts expect the run folders below under `work_dirs/` (change the root with `--work-dirs`)
-and are run from the repository root.
+The scripts expect the run folders below under `work_dirs/` (change the root with `--work-dirs`;
+`refine_iou.py` takes `--checkpoint` instead) and are run from the repository root.
 
 | Run folder | Config | Seed |
 |---|---|---|
 | `dopfusion_vod_run1`, `_run2`, `_run3` | `configs/dopfusion/dopfusion_vod.py` | 1, 2, 3 |
-| `mssf_pp_vod_run1`, `_run2`, `_run3` | `configs/mssf_pp/mssf_pp_vod.py` | none, 1, 2 |
+| `mssf_pp_vod_run1`, `_run2`, `_run3` | `configs/mssf_pp/mssf_pp_vod.py` | not set, 1, 2 |
 | `ablation/<name>` | `configs/dopfusion/ablation/<name>.py` | 1 |
-| `dopfusion_vod_single_scan`, `mssf_pp_vod_single_scan` | `*_single_scan.py` | 1 |
-| `dopfusion_tj4d`, `dopfusion_tj4d_raw_doppler_zeroed` | `configs/dopfusion/` | 1 |
-| `mssf_pp_tj4d_5ch`, `mssf_pp_tj4d_7ch` | `configs/mssf_pp/` | 1 |
+| `dopfusion_vod_single_scan` | `configs/dopfusion/dopfusion_vod_single_scan.py` | 1 |
+| `mssf_pp_vod_single_scan` | `configs/mssf_pp/mssf_pp_vod_single_scan.py` | 1 |
+| `dopfusion_tj4d` | `configs/dopfusion/dopfusion_tj4d.py` | 1 |
+| `dopfusion_tj4d_raw_doppler_zeroed` | `configs/dopfusion/dopfusion_tj4d_raw_doppler_zeroed.py` | 1 |
+| `mssf_pp_tj4d_5ch` | `configs/mssf_pp/mssf_pp_tj4d_5ch.py` | 1 |
+| `mssf_pp_tj4d_7ch` | `configs/mssf_pp/mssf_pp_tj4d_7ch.py` | 1 |
 | `mssf_pp_tj4d_released` | `configs/mssf_pp/mssf_pp_tj4d_5ch.py` with the released MSSF-PP weights | no training |
 
 | Script | Paper | Needs |
@@ -31,9 +34,9 @@ and are run from the repository root.
 | `table5.py` | Table 5, Section IV-E | refinement features of the reported checkpoint, baseline predictions, motion labels |
 | `table6.py` | Table 6, Section IV-F | VoD runs of both models and the ablation runs, motion labels |
 | `table7.py` | Table 7, Fig. 4, Section IV-G | VoD runs of both models and the single-scan runs, motion labels |
-| `refine_iou.py` | Section IV-C | reported checkpoint (GPU) |
+| `refine_iou.py` | Section IV-C | reported checkpoint (`--checkpoint`, GPU) |
 | `head_capacity.py` | Section IV-E | refinement features of the reported checkpoint, motion labels |
-| `doppler_cell_frustum.py` | Section IV-F | ground truth from the records of `dopfusion_vod_run1`, motion labels |
+| `doppler_cell_frustum.py` | Section IV-F | ground truth from the matcher records of `dopfusion_vod_run1/predictions/epoch_40`, motion labels |
 | `recall_no_radar_points.py` | Section V | predictions of the reported checkpoint and the baseline |
 
 The reported checkpoint is the epoch of `dopfusion_vod_run1` with the highest EAA AP40 + DCA AP40
@@ -47,16 +50,19 @@ for split in train val; do
 done
 ```
 
-and for the released TJ4DRadSet weights:
+For `table3.py`, save the predictions of the released MSSF-PP weights for TJ4DRadSet
+(`mssf_pp_tj4d/epoch_40.pth` in `MSSF_ckpt.zip`, see [docs/data.md](../docs/data.md)):
 
 ```bash
 python evaluation/predict_checkpoints.py configs/mssf_pp/mssf_pp_tj4d_5ch.py \
     work_dirs/mssf_pp_tj4d_released --checkpoint /path/to/mssf_pp_tj4d/epoch_40.pth --epochs 40
 ```
 
-GPU computation is not deterministic, so retrained runs differ from those of the paper, and
-repeated inference with one checkpoint can change scores in the last digits. The Moving AP of cars
-varies most between runs, because the validation split contains few moving cars, and a single run
-can fall outside the range of the paper's three seeds. The official evaluation in this repository
-computes rotated IoU as the VoD devkit does. The official and strict AP in the paper were computed
-with an earlier implementation, so they can differ slightly from what these scripts print.
+GPU computation is not deterministic, so retrained runs differ from those of the paper, and repeated
+inference with one checkpoint can change scores in the last digits. The Moving AP of cars varies
+most between runs, because the validation split contains few moving cars, and a single run can fall
+outside the range of the paper's three seeds.
+
+The official evaluation in this repository computes rotated IoU as the VoD devkit does. The official
+and strict AP in the paper were computed with an earlier implementation, so they can differ slightly
+from what these scripts print.

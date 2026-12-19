@@ -1,4 +1,4 @@
-"""Per-point motion score of stage 1, Eq. (1) (Section III-A)."""
+"""Per-point motion score of Stage 1, Eq. (1) (Section III-A)."""
 import math
 
 import torch

@@ -1,5 +1,8 @@
-"""AP on VoD at the stricter IoU thresholds of Table 2 (cars 0.7, pedestrians and cyclists 0.5),
-from the same evaluation call as official_ap.py."""
+"""AP on VoD at the stricter IoU thresholds of Table 2.
+
+The thresholds are 0.7 for cars and 0.5 for pedestrians and cyclists. The values come from the
+same evaluation call as official_ap.py.
+"""
 import argparse
 
 from official_ap import parse_epochs, print_vod, run_ap

@@ -1,5 +1,8 @@
-"""Run the checkpoints of one training run on the validation split and save the detections as
-RUN_DIR/predictions/epoch_N/{index}.pkl, the format of tools/test.py --output_detsample_dir."""
+"""Run the checkpoints of one training run on the validation split and save the detections.
+
+The detections of epoch N go to RUN_DIR/predictions/epoch_N/{index}.pkl, the format of
+tools/test.py --output_detsample_dir.
+"""
 import argparse
 import os
 import os.path as osp

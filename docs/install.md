@@ -1,7 +1,7 @@
 # Installation
 
 The code builds on [MMDetection3D](https://github.com/open-mmlab/mmdetection3d) 1.2, as MSSF
-does. It was developed and tested with:
+does. It was tested with:
 
 | Component | Version |
 |---|---|
@@ -36,7 +36,7 @@ pip install -v --no-build-isolation --config-settings editable_mode=compat -e .
 The last command installs the repository as the `mmdet3d` package, which contains the MSSF and
 DopFusion models. `--no-build-isolation` builds it with the PyTorch installed above, and
 `editable_mode=compat` also puts the repository root on the Python path, which
-`tools/create_data.py` needs. Check the installation with
+`tools/create_data.py` needs. Check the installation with:
 
 ```bash
 python -c "import mmdet3d, mmcv, mmdet; print(mmdet3d.__file__, mmcv.__version__, mmdet.__version__)"

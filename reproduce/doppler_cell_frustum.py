@@ -10,7 +10,7 @@ from sklearn.metrics import roc_auc_score
 sys.path.insert(0, osp.join(osp.dirname(osp.dirname(osp.abspath(__file__))), 'evaluation'))
 from match_detections import load_records  # noqa: E402
 
-# BEV grid of the radar input range: x 0-51.2 m, y -25.6-25.6 m, 160 x 160 cells of 0.32 m.
+# BEV grid of the radar input range (x 0 to 51.2 m, y -25.6 to 25.6 m), 160 x 160 cells of 0.32 m.
 GRID, X_MAX, Y_MIN, Y_MAX = 160, 51.2, -25.6, 25.6
 MIN_POINTS = 3  # points per cell
 BACKGROUND, STATIC, MOVING, UNLABELED = 0, 1, 2, 3
@@ -31,8 +31,9 @@ def in_box(xy, box):
 def cell_auc(frames, radar_dir):
     """AUC of the mean |v_rc| of a cell, moving-object cells against background cells.
 
-    A cell takes the majority group of its points: background, a static, moving or unlabeled
-    annotation box. Unlabeled boxes are left out of both groups.
+    Cells with at least MIN_POINTS points take the majority group of their points: background,
+    or inside a static, moving or unlabeled annotation box. Cells of unlabeled boxes are left
+    out, and static cells are only counted.
     """
     values = {BACKGROUND: [], STATIC: [], MOVING: []}
     for f in frames:
@@ -79,7 +80,7 @@ def frustum_outside_share(ann_file, radar_dir, max_frames=None):
         pv = ph[:, 1] / np.clip(ph[:, 2], 1e-3, None)
         front = ph[:, 2] > 0.5
         for obj in objects:
-            x, y, z, l, h, w, ry = obj['bbox_3d']  # camera frame, KITTI order
+            x, y, z, l, h, w, ry = obj['bbox_3d']  # rectified camera frame, bottom center
             c = cam_to_lidar @ np.array([x, y, z, 1.0])
             box = np.array([c[0], c[1], c[2], l, w, h, -ry - np.pi / 2])
             inside = in_box(points[:, :2], box)

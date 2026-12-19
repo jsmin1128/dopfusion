@@ -213,18 +213,18 @@ def inter(rbbox1, rbbox2):
 
 @_njit
 def devRotateIoUEval(rbox1, rbox2, criterion=-1):
-    """Compute rotated iou of two boxes.
+    """Compute the rotated IoU of two boxes.
 
     Args:
         rbox1 (np.ndarray, shape=[5]): Rotated 2d box.
         rbox2 (np.ndarray, shape=[5]): Rotated 2d box.
-        criterion (int, optional): Indicate different type of iou.
+        criterion (int, optional): Indicate different type of IoU.
             -1 indicate `area_inter / (area1 + area2 - area_inter)`,
             0 indicate `area_inter / area1`,
             1 indicate `area_inter / area2`.
 
     Returns:
-        float: iou between two input boxes.
+        float: IoU between two input boxes.
     """
     area1 = rbox1[2] * rbox1[3]
     area2 = rbox2[2] * rbox2[3]
@@ -241,7 +241,7 @@ def devRotateIoUEval(rbox1, rbox2, criterion=-1):
 
 @_njit
 def rotate_iou_kernel_eval(boxes, query_boxes, criterion):
-    """Rotated iou of every box against every query box.
+    """Rotated IoU of every box against every query box.
 
     The query box is passed first to ``devRotateIoUEval``, as in the original
     kernel, so criterion 0 divides by the area of the query box.
@@ -256,16 +256,18 @@ def rotate_iou_kernel_eval(boxes, query_boxes, criterion):
 
 
 def rotate_iou_gpu_eval(boxes, query_boxes, criterion=-1, device_id=0):
-    """Rotated box iou in BEV, as used by the KITTI evaluation.
+    """Rotated box IoU in BEV, as used by the KITTI evaluation.
 
     The name is kept for the evaluation code that imports it. The computation
-    runs on the CPU, so ``device_id`` is not used.
+    runs on the CPU, so ``device_id`` is not used. The boxes are BEV boxes in
+    the camera frame, (x, z, l, w, ry), with the angle clockwise when
+    positive, as in the original kernel.
 
     Args:
         boxes (np.ndarray, shape=[N, 5]): Rotated 2d boxes
-            (x, y, w, h, angle).
+            (center, size, angle).
         query_boxes (np.ndarray, shape=[K, 5]): Rotated 2d boxes.
-        criterion (int, optional): Indicate different type of iou.
+        criterion (int, optional): Indicate different type of IoU.
             -1 indicate `area_inter / (area1 + area2 - area_inter)`,
             0 indicate `area_inter / area of the query box`,
             1 indicate `area_inter / area of the box`,
@@ -273,7 +275,7 @@ def rotate_iou_gpu_eval(boxes, query_boxes, criterion=-1, device_id=0):
         device_id (int, optional): Not used. Defaults to 0.
 
     Returns:
-        np.ndarray: Iou results in shape [N, K], float32.
+        np.ndarray: IoU results in shape [N, K], float32.
     """
     boxes = np.ascontiguousarray(boxes, dtype=np.float32)
     query_boxes = np.ascontiguousarray(query_boxes, dtype=np.float32)

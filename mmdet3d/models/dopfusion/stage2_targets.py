@@ -34,7 +34,7 @@ def jitter_gt(gt_boxes: Tensor, gt_labels: Tensor, num_jitter: int = 3,
     """One exact and ``num_jitter`` perturbed copies of every ground-truth box.
 
     The noise is Gaussian with the given standard deviations (m, log-size,
-    rad). Scores are random so that the head cannot recognise the copies by
+    rad). Scores are random so that the head cannot recognize the copies by
     score. Returns boxes (J, 7), labels (J,), scores (J,) and source indices (J,).
     """
     num_gt = gt_boxes.shape[0]

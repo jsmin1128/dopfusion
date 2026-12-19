@@ -1,6 +1,6 @@
-"""Stage 2 of DopFusion: Doppler-aware refinement of the stage-1 candidates (Section III-B).
+"""Stage 2 of DopFusion: Doppler-aware refinement of the Stage 1 candidates (Section III-B).
 
-Each refined box keeps its stage-1 score and carries a radial velocity (Eq. 7) and a motion-state score (Eq. 8).
+Each refined box keeps its Stage 1 score and carries a radial velocity (Eq. 7) and a motion-state score (Eq. 8).
 """
 from typing import List
 
@@ -29,7 +29,10 @@ def to_canonical(dx: Tensor, dy: Tensor, yaw: Tensor):
 
 
 def box_members(boxes: Tensor, points: Tensor, scale: float):
-    """Canonical coordinates (N, P) of all points and their membership in the boxes enlarged by ``scale``."""
+    """Canonical coordinates (N, P) of all points and their membership in the boxes.
+
+    Membership tests only the BEV footprint, enlarged by ``scale``.
+    """
     lx, ly = to_canonical(points[:, 0][None] - boxes[:, 0:1],
                           points[:, 1][None] - boxes[:, 1:2], boxes[:, 6:7])
     member = (lx.abs() <= scale * boxes[:, 3:4] / 2) & \
@@ -83,9 +86,9 @@ def project_to_image(pts: Tensor, meta: dict):
 class CrossModalDeformableAttention(nn.Module):
     """Deformable cross-attention of Eq. (5) with a shared value projection and averaged heads.
 
-    Offsets and attention weights are zero-initialized, so sampling starts at
-    the reference location. Offsets are scaled by ``off_scale`` in normalized
-    map coordinates.
+    The offset and attention-logit layers are zero-initialized, so sampling
+    starts at the reference location with equal weights. Offsets are scaled by
+    ``off_scale`` in normalized map coordinates.
     """
 
     def __init__(self, dim=64, kv_dim=256, n_heads=4, n_points=4,
@@ -145,12 +148,21 @@ class Stage2RefineHead(BaseModule):
             training. Defaults to 24.
         num_jitter (int): Perturbed copies per ground-truth box. Defaults to 3.
         max_jitter (int): Injected copies kept per frame. Defaults to 32.
+        lambda_refine, lambda_vel, lambda_mov (float): Loss weights of
+            Eq. (6). Defaults to 2.0, 0.5 and 0.2.
+        delta_xy_max, delta_z_max, delta_log_size_max, delta_yaw_max (float):
+            Clamps of the box residuals (Section III-B4).
+        nms_thr, score_thr, max_num: Class-wise BEV NMS IoU threshold, score
+            threshold and maximum number of boxes per frame at test time.
         pos_iou_thr (tuple[float]): Positive 3D IoU threshold per class.
         readout_quantile (float): Quantile of the velocity readout, Eq. (7).
             Defaults to 0.75.
         use_motion_compensation, use_physical_prior, use_grid_attention,
         use_doppler (bool): Ablation switches of Table 6. A switched-off
-            component keeps its parameters and only its computation is removed.
+            component keeps its parameters; its computation or its input is
+            removed. ``use_doppler=False`` zeroes the Doppler channels of the
+            points and of the physical prior vector and also turns off motion
+            compensation.
     """
 
     def __init__(self,
@@ -227,9 +239,12 @@ class Stage2RefineHead(BaseModule):
                                    nn.Linear(feat_dim, feat_dim),
                                    nn.ReLU(inplace=True))
         self.reg_fc = nn.Linear(feat_dim, 7)
-        # In-network residual velocity head trained with L_vel (Section III-C).
+        # Residual velocity head, trained with L_vel (Section III-C). predict() does not use
+        # it: the output velocity is the readout of Eq. (7).
         self.vel_fc = nn.Linear(feat_dim, 2)
-        # Motion-state head of Eq. (8): alpha = mov_w, beta = mov_b, f_mov = mov_fc.
+        # Motion-state head of Eq. (8), trained with L_mov: alpha = mov_w, beta = mov_b,
+        # f_mov = mov_fc. It gives moving_scores; the motion-state results of the paper come
+        # from the same head refitted after training (evaluation/velocity_motion_state.py).
         self.mov_fc = nn.Linear(feat_dim, 1)
         self.mov_w = nn.Parameter(torch.tensor(1.0))
         self.mov_b = nn.Parameter(torch.tensor(0.0))
@@ -255,7 +270,7 @@ class Stage2RefineHead(BaseModule):
         return out
 
     def encode(self, boxes: Tensor, gts: Tensor) -> Tensor:
-        """Regression targets of ``boxes`` towards ``gts``; yaw is wrapped to [-pi/2, pi/2)."""
+        """Regression targets of ``boxes`` towards ``gts``; the yaw residual is wrapped to [-pi/2, pi/2)."""
         dx, dy = to_canonical(gts[:, 0] - boxes[:, 0], gts[:, 1] - boxes[:, 1],
                               boxes[:, 6])
         dz = gts[:, 2] - boxes[:, 2]
@@ -287,7 +302,7 @@ class Stage2RefineHead(BaseModule):
         inbox = (lx.abs() <= boxes[:, 3:4] / 2) & (ly.abs() <= boxes[:, 4:5] / 2)
         zc = boxes[:, 2:3] + boxes[:, 5:6] / 2
 
-        # Set token (Section III-B1): the K members closest to the center, Eq. (4).
+        # Set token (Section III-B1): the K members closest to the center.
         order = (lx**2 + ly**2 + (~member).float() * 1e9).argsort(
             dim=1)[:, :self.max_points]
         sel = torch.gather(member, 1, order)
@@ -311,6 +326,7 @@ class Stage2RefineHead(BaseModule):
             ch_vabs = ch_vrc.abs()
         else:
             ch_vr = ch_vrc = ch_vabs = torch.zeros_like(g(lx))
+        # Point attributes of Eq. (4).
         pt = torch.stack([
             g(lx), g(ly), g(e(pz)) - zc, g(inbox.float()),
             g(e(points[:, 3])) / 10.0, ch_vr, ch_vrc, ch_vabs,
@@ -475,7 +491,7 @@ class Stage2RefineHead(BaseModule):
                 y_pick = y[known][best].float()
                 bce = F.binary_cross_entropy_with_logits(logit, y_pick,
                                                          reduction='none')
-                # Class-balanced: moving and static labels weigh equally.
+                # Moving and static labels weigh equally.
                 parts = [bce[m].mean() for m in (y_pick > 0.5, y_pick < 0.5)
                          if m.any()]
                 loss_mov.append(sum(parts) / len(parts))
@@ -527,7 +543,8 @@ class Stage2RefineHead(BaseModule):
             moving = (self.mov_w * p90 + self.mov_b
                       + self.mov_fc(feats).squeeze(-1)).sigmoid()
             # Each refined box keeps the score of its proposal. Class-wise BEV
-            # NMS, score threshold and top-k as in the baseline.
+            # NMS and the score threshold as in the baseline, then at most
+            # max_num boxes.
             keep = []
             for c in range(self.num_classes):
                 idx = torch.where(labels == c)[0]

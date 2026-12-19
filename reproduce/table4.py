@@ -101,7 +101,6 @@ def main():
               + f'  | cars and pedestrians: static {(per["Car"] + per["Pedestrian"]) / 2:+.2f}, '
               f'moving {(moving["Car"] + moving["Pedestrian"]) / 2:+.2f}')
 
-    # Moving-label threshold sweep.
     print('\nMoving-label threshold sweep (band-mean margin, mAP)')
     sweep = {}
     for theta in THRESHOLDS:
@@ -117,7 +116,6 @@ def main():
         f'{ap} {min(pooled(ours, ap, "mAP")) - max(pooled(base, ap, "mAP")):+.2f}'
         for ap in ('AP11', 'AP40')))
 
-    # Paired block bootstrap of the reported pair.
     a = records[DOPFUSION[0]][BAND.index(reported)]
     print(f'\nPaired block bootstrap, DopFusion epoch {reported}, {args.n_boot} resamples')
     for base_epoch in (final, base_selected):
@@ -136,7 +134,6 @@ def main():
                 print(f'    {length:2d} frames ({len(blocks(a, length))} blocks) {ap}: '
                       + '  '.join(cells))
 
-    # Seed pairings: band mean of each run.
     print('\nSeed pairings (band mean per run, DopFusion minus baseline)')
     for ap in ('AP11', 'AP40'):
         for k in KEYS:

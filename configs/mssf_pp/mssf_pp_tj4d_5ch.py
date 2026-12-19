@@ -1,6 +1,7 @@
 # MSSF-PP baseline on TJ4DRadSet, as released with the MSSF checkpoints (Table 3).
 # Input channels: x, y, z, compensated radial velocity, power, read from the
-# nine-channel files of tools/dataset_converters/prepare_tj4d.py.
+# nine-channel training/velodyne_reduced that tools/create_data.py writes from the
+# output of tools/dataset_converters/prepare_tj4d.py.
 # The paper trains one run with --cfg-options randomness.seed=1.
 
 point_cloud_range = [0, -39.68, -4, 69.12, 39.68, 2]

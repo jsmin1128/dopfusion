@@ -1,5 +1,8 @@
-"""Moving AP (Section IV-A, Table 4) from the records of match_detections.py, over the entire
-annotated area (EAA, reported in Table 4) and the driving corridor (DCA)."""
+"""Moving AP (Section IV-A, Table 4) from the records of match_detections.py.
+
+It is computed over the entire annotated area (EAA, reported in Table 4) and the driving
+corridor area (DCA).
+"""
 import argparse
 from collections import defaultdict
 

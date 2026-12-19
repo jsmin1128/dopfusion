@@ -83,7 +83,7 @@ class LoadMotionLabels:
         annos = frame.get('annotations') or []
         if n == 0 or not annos:
             return results
-        # The first frames of each clip carry no labels.
+        # Masked frames (the first 10 of each clip and frames without a pose) carry no labels.
         masked = bool(frame.get('frame_masked', False))
 
         gt_xy = results['gt_bboxes_3d'].tensor[:, :2].numpy().astype(np.float64)

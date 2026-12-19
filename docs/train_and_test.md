@@ -1,7 +1,8 @@
 # Training and testing
 
-Prepare the data and the pretrained weights first ([data.md](data.md)). All commands run from
-the repository root.
+Prepare the data and the pretrained weights first ([data.md](data.md)), and for the VoD configs of
+DopFusion also the motion labels ([motion_labels/](../motion_labels)). All commands run from the
+repository root.
 
 ## Train
 
@@ -10,8 +11,9 @@ python tools/train.py configs/dopfusion/dopfusion_vod.py --work-dir work_dirs/do
     --cfg-options randomness.seed=1
 ```
 
-Training runs for 40 epochs on one GPU and saves `epoch_N.pth` in the work folder. The paper uses
-the runs below; the folder names are those expected by [reproduce/](../reproduce).
+Training runs for 40 epochs on one GPU and saves `epoch_N.pth` in the work folder (`--work-dir`).
+The paper uses the runs below; [reproduce/](../reproduce) expects these folder names under
+`work_dirs/`.
 
 | Work folder | Config | `randomness.seed` |
 |---|---|---|
@@ -30,9 +32,10 @@ the runs below; the folder names are those expected by [reproduce/](../reproduce
 | `mssf_pp_tj4d_5ch` | `configs/mssf_pp/mssf_pp_tj4d_5ch.py` | 1 |
 | `mssf_pp_tj4d_7ch` | `configs/mssf_pp/mssf_pp_tj4d_7ch.py` | 1 |
 
-The VoD configs of DopFusion read the motion labels in `data/vod_motion_labels` to train the
-motion-state and velocity heads; the TJ4DRadSet configs do not use motion labels. GPU training is
-not deterministic, so a retrained run differs from the paper's run with the same seed.
+The VoD configs of DopFusion read the motion labels in `data/vod_motion_labels` for the losses of
+the motion-state head and the residual velocity head (Section III-C); the TJ4DRadSet configs do not
+use motion labels. GPU training is not deterministic, so a retrained run differs from the paper's
+run with the same seed.
 
 ## Test
 
@@ -44,9 +47,12 @@ python tools/test.py configs/dopfusion/dopfusion_vod.py \
 `tools/test.py` scores the predictions with the official evaluation code of the dataset and
 prints the AP of each class, for the entire annotated area and the driving corridor on VoD and for
 each difficulty level on TJ4DRadSet. On VoD each DopFusion detection also carries a radial
-velocity (`velocities`) and a motion-state score (`moving_scores`).
+velocity (`velocities`) and a motion-state score (`moving_scores`). Add
+`--output_detsample_dir DIR` to save the detections. The motion-state results of the paper come
+from the head refitted after training (Table 5, [evaluation/](../evaluation)), so they differ from
+`moving_scores`.
 
-The paper reports the band of epochs 32 to 40 of each run, scored with the tools in
+The paper also averages over the band of epochs 32 to 40 of each run, scored with the tools in
 [evaluation/](../evaluation):
 
 ```bash

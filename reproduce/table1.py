@@ -5,7 +5,7 @@ import sys
 
 REPO = osp.dirname(osp.dirname(osp.abspath(__file__)))
 sys.path.insert(0, osp.join(REPO, 'evaluation'))
-from official_ap import VOD_CLASSES, best_by_ap40_sum, get, mean_std, run_ap  # noqa: E402
+from official_ap import VOD_CLASSES, best_by_ap40_sum, mean_std, run_ap  # noqa: E402
 
 DOPFUSION = ('dopfusion_vod_run1', 'dopfusion_vod_run2', 'dopfusion_vod_run3')
 BASELINE = ('mssf_pp_vod_run1', 'mssf_pp_vod_run2', 'mssf_pp_vod_run3')

@@ -1,5 +1,8 @@
-"""Official AP of saved detections: VoD AP11 and AP40 at the official and the strict IoU thresholds,
-TJ4DRadSet moderate AP40 (Tables 1 to 3, Fig. 4). Results are cached as epoch_N.ap.json."""
+"""Official AP of saved detections (Tables 1 to 3, Fig. 4).
+
+VoD AP11 and AP40 at the official and the strict IoU thresholds, and TJ4DRadSet moderate AP40.
+Results are cached as epoch_N.ap.json next to each prediction folder.
+"""
 import argparse
 import glob
 import json

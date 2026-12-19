@@ -10,8 +10,10 @@ sys.path.insert(0, osp.join(osp.dirname(osp.dirname(osp.abspath(__file__))), 'ev
 from velocity_motion_state import (fit_motion_head, load_splits,  # noqa: E402
                                    motion_metrics)
 
-# Fitted as in Table 5 (training split, 10% of its frames held out for model selection).
-# The head with object cues is the diagnostic fit, excluded from model selection in advance.
+# Fitted as in Table 5 (training split, 10% of its frames held out for model selection). The
+# heads with a hidden layer train for 2,000 epochs instead of 300, so that they are not
+# under-trained. The head with object cues is the diagnostic fit, excluded from model
+# selection in advance.
 EPOCHS = 2000
 
 
