@@ -66,3 +66,7 @@ outside the range of the paper's three seeds.
 The official evaluation in this repository computes rotated IoU as the VoD devkit does. The official
 and strict AP in the paper were computed with an earlier implementation, so they can differ slightly
 from what these scripts print.
+
+In Section IV-F of the paper, the share of frustum returns outside the object was computed with each
+frustum placed half a box height too low. `doppler_cell_frustum.py` places the frustum on the box, so
+it prints a slightly lower share; the conclusion is the same.

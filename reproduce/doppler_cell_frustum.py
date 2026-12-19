@@ -88,7 +88,7 @@ def frustum_outside_share(ann_file, radar_dir, max_frames=None):
                 continue
             rot = np.array([[np.cos(box[6]), -np.sin(box[6])], [np.sin(box[6]), np.cos(box[6])]])
             footprint = np.array([[l, w], [l, -w], [-l, -w], [-l, w]]) / 2 @ rot.T + box[:2]
-            corners = np.array([[cx, cy, box[2] - h / 2 + dz, 1.0]
+            corners = np.array([[cx, cy, box[2] + dz, 1.0]
                                 for dz in (0.0, h) for cx, cy in footprint]) @ lidar2img.T
             depth = np.clip(corners[:, 2], 1e-3, None)
             cu, cv = corners[:, 0] / depth, corners[:, 1] / depth
