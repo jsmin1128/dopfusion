@@ -9,14 +9,16 @@ epochs 32 to 40 of every run:
 python evaluation/predict_checkpoints.py CONFIG work_dirs/RUN
 ```
 
+## Runs
+
 The scripts expect the run folders below under `work_dirs/` (change the root with `--work-dirs`;
 `refine_iou.py` takes `--checkpoint` instead) and are run from the repository root.
 
-| Run folder | Config | Seed |
+| Run folder | Config | `randomness.seed` |
 |---|---|---|
 | `dopfusion_vod_run1`, `_run2`, `_run3` | `configs/dopfusion/dopfusion_vod.py` | 1, 2, 3 |
 | `mssf_pp_vod_run1`, `_run2`, `_run3` | `configs/mssf_pp/mssf_pp_vod.py` | not set, 1, 2 |
-| `ablation/<name>` | `configs/dopfusion/ablation/<name>.py` | 1 |
+| `ablation/<name>`, one per config in `configs/dopfusion/ablation/` | `configs/dopfusion/ablation/<name>.py` | 1 |
 | `dopfusion_vod_single_scan` | `configs/dopfusion/dopfusion_vod_single_scan.py` | 1 |
 | `mssf_pp_vod_single_scan` | `configs/mssf_pp/mssf_pp_vod_single_scan.py` | 1 |
 | `dopfusion_tj4d` | `configs/dopfusion/dopfusion_tj4d.py` | 1 |
@@ -24,6 +26,8 @@ The scripts expect the run folders below under `work_dirs/` (change the root wit
 | `mssf_pp_tj4d_5ch` | `configs/mssf_pp/mssf_pp_tj4d_5ch.py` | 1 |
 | `mssf_pp_tj4d_7ch` | `configs/mssf_pp/mssf_pp_tj4d_7ch.py` | 1 |
 | `mssf_pp_tj4d_released` | `configs/mssf_pp/mssf_pp_tj4d_5ch.py` with the released MSSF-PP weights | no training |
+
+## Scripts
 
 | Script | Paper | Needs |
 |---|---|---|
@@ -50,6 +54,9 @@ for split in train val; do
 done
 ```
 
+`refine_iou.py` loads `work_dirs/dopfusion_vod_run1/epoch_40.pth` by default. Pass the path of your
+reported checkpoint with `--checkpoint`.
+
 For `table3.py`, save the predictions of the released MSSF-PP weights for TJ4DRadSet
 (`mssf_pp_tj4d/epoch_40.pth` in `MSSF_ckpt.zip`, see [docs/data.md](../docs/data.md)):
 
@@ -58,15 +65,18 @@ python evaluation/predict_checkpoints.py configs/mssf_pp/mssf_pp_tj4d_5ch.py \
     work_dirs/mssf_pp_tj4d_released --checkpoint /path/to/mssf_pp_tj4d/epoch_40.pth --epochs 40
 ```
 
+## Differences from the paper
+
 GPU computation is not deterministic, so retrained runs differ from those of the paper, and repeated
 inference with one checkpoint can change scores in the last digits. The Moving AP of cars varies
-most between runs, because the validation split contains few moving cars, and a single run can fall
-outside the range of the paper's three seeds.
+most between runs, because the validation split contains few moving cars. The car Moving AP of a
+single run can differ from the band mean in Table 4 of the paper (27 checkpoints of three seeds) by
+more than the standard deviation given there.
 
 The official evaluation in this repository computes rotated IoU as the VoD devkit does. The official
 and strict AP in the paper were computed with an earlier implementation, so they can differ slightly
 from what these scripts print.
 
 In Section IV-F of the paper, the share of frustum returns outside the object was computed with each
-frustum placed half a box height too low. `doppler_cell_frustum.py` places the frustum on the box, so
-it prints a slightly lower share; the conclusion is the same.
+frustum placed half a box height too low. `doppler_cell_frustum.py` places the frustum on the box,
+so it prints a slightly lower share; the conclusion is the same.

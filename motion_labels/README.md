@@ -27,7 +27,9 @@ python motion_labels/generate_labels.py \
     --track-labels /path/to/label_2_with_track_ids/label_2
 ```
 
-Both write to `data/vod_motion_labels/`, where the configs expect the labels. No GPU is needed.
+Run them in this order, because `generate_labels.py` reads the `frame_timestamps.json` written by
+the first. Both write to `data/vod_motion_labels/`, where the configs expect the labels. No GPU is
+needed.
 
 ## Check
 
@@ -45,11 +47,12 @@ values and counts, so they should match on any machine. The frame files and
 the software environment of [docs/install.md](../docs/install.md), and elsewhere they may differ
 in the last digits.
 
-`check_doppler.py` compares the labels with the radar, which they were not derived from: for each
+`check_doppler.py` compares the labels with the radar, which they were not derived from. For each
 object moving at 1 m/s or more with at least three current-scan radar points in its box, it projects
-the derived velocity on the radar line of sight and compares it with the measured compensated
-radial velocity. It prints the correlation, sign agreement and error per class. Section III-D of the
-paper reports these values.
+the derived velocity on the radar line of sight and compares it with the signed compensated radial
+velocity of the point whose magnitude is at the 90th percentile among these current-scan points. It
+reads the radar scans from `data/vod` and prints the correlation, sign agreement and error per
+class. Section III-D of the paper reports the `all` row.
 
 ## Label rules
 

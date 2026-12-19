@@ -24,13 +24,13 @@ for name in vod vod_1scan; do
   radar=$([ $name = vod ] && echo radar_5frames || echo radar)
   for split in training testing; do
     mkdir -p data/$name/$split
-    ln -s $VOD/radar/training/calib      data/$name/$split/calib
-    ln -s $VOD/$radar/training/velodyne  data/$name/$split/velodyne
-    ln -s $VOD/lidar/training/image_2    data/$name/$split/image_2
-    ln -s $VOD/lidar/training/label_2    data/$name/$split/label_2
-    ln -s $VOD/lidar/training/pose       data/$name/$split/pose
+    ln -sfn $VOD/radar/training/calib      data/$name/$split/calib
+    ln -sfn $VOD/$radar/training/velodyne  data/$name/$split/velodyne
+    ln -sfn $VOD/lidar/training/image_2    data/$name/$split/image_2
+    ln -sfn $VOD/lidar/training/label_2    data/$name/$split/label_2
+    ln -sfn $VOD/lidar/training/pose       data/$name/$split/pose
   done
-  ln -s $VOD/lidar/ImageSets data/$name/ImageSets
+  ln -sfn $VOD/lidar/ImageSets data/$name/ImageSets
   python tools/create_data.py vod --root-path data/$name --out-dir data/$name
 done
 ```
@@ -57,11 +57,12 @@ python tools/dataset_converters/convert_tj4d_7ch.py
 python tools/dataset_converters/convert_tj4d_7ch.py --zero-raw-vr
 ```
 
-`prepare_tj4d.py` writes nine-channel radar files (the eight released channels and the
-compensated radial velocity), which the five-channel MSSF-PP config reads. The two conversions
-write the seven-channel files read by DopFusion and by the seven-channel MSSF-PP
-(`velodyne_reduced_7ch`), and those with the raw radial velocity set to zero
-(`velodyne_reduced_7ch_novr`).
+`prepare_tj4d.py` writes nine-channel radar files: the eight released channels and the compensated
+radial velocity. `create_data.py` writes the points inside the camera view (`velodyne_reduced`),
+which the five-channel MSSF-PP config reads. `convert_tj4d_7ch.py` writes the seven-channel files
+read by DopFusion and the seven-channel MSSF-PP (`velodyne_reduced_7ch`). With `--zero-raw-vr`, it
+writes a copy with the raw radial velocity set to zero (`velodyne_reduced_7ch_novr`), read by
+`dopfusion_tj4d_raw_doppler_zeroed.py`.
 
 ## Pretrained weights
 

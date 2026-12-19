@@ -42,4 +42,5 @@ DopFusion models. `--no-build-isolation` builds it with the PyTorch installed ab
 python -c "import mmdet3d, mmcv, mmdet; print(mmdet3d.__file__, mmcv.__version__, mmdet.__version__)"
 ```
 
-The printed `mmdet3d` path should point into this repository.
+The printed `mmdet3d` path should point into this repository. `environment.yaml` in the
+repository root comes from MSSF (PyTorch 1.10, CUDA 11.3) and is not used here.

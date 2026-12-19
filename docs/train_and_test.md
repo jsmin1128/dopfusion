@@ -11,29 +11,18 @@ python tools/train.py configs/dopfusion/dopfusion_vod.py --work-dir work_dirs/do
     --cfg-options randomness.seed=1
 ```
 
-Training runs for 40 epochs on one GPU and saves `epoch_N.pth` in the work folder (`--work-dir`).
-The paper uses the runs below; [reproduce/](../reproduce) expects these folder names under
-`work_dirs/`.
+Training runs for 40 epochs on one GPU and saves `epoch_N.pth` in the work folder (`--work-dir`). A
+DopFusion run on VoD takes about 10.5 hours on one RTX 3090, with a peak GPU memory of about 12.5 GB
+in the training log. Each checkpoint is about 180 MB, so a run needs about 7 GB of disk space.
+`tools/train.py` and `tools/test.py` set `CUDA_VISIBLE_DEVICES=0`, as in MSSF, so they run on the
+first GPU.
 
-| Work folder | Config | `randomness.seed` |
-|---|---|---|
-| `dopfusion_vod_run1`, `_run2`, `_run3` | `configs/dopfusion/dopfusion_vod.py` | 1, 2, 3 |
-| `mssf_pp_vod_run1`, `_run2`, `_run3` | `configs/mssf_pp/mssf_pp_vod.py` | not set, 1, 2 |
-| `ablation/without_motion_compensation` | `configs/dopfusion/ablation/without_motion_compensation.py` | 1 |
-| `ablation/without_grid_attention` | `configs/dopfusion/ablation/without_grid_attention.py` | 1 |
-| `ablation/without_physical_prior` | `configs/dopfusion/ablation/without_physical_prior.py` | 1 |
-| `ablation/without_stage2_doppler` | `configs/dopfusion/ablation/without_stage2_doppler.py` | 1 |
-| `ablation/without_motion_scorer` | `configs/dopfusion/ablation/without_motion_scorer.py` | 1 |
-| `ablation/uniform_assignment` | `configs/dopfusion/ablation/uniform_assignment.py` | 1 |
-| `dopfusion_vod_single_scan` | `configs/dopfusion/dopfusion_vod_single_scan.py` | 1 |
-| `mssf_pp_vod_single_scan` | `configs/mssf_pp/mssf_pp_vod_single_scan.py` | 1 |
-| `dopfusion_tj4d` | `configs/dopfusion/dopfusion_tj4d.py` | 1 |
-| `dopfusion_tj4d_raw_doppler_zeroed` | `configs/dopfusion/dopfusion_tj4d_raw_doppler_zeroed.py` | 1 |
-| `mssf_pp_tj4d_5ch` | `configs/mssf_pp/mssf_pp_tj4d_5ch.py` | 1 |
-| `mssf_pp_tj4d_7ch` | `configs/mssf_pp/mssf_pp_tj4d_7ch.py` | 1 |
+The runs of the paper are listed with their work folders, configs and seeds in
+[reproduce/README.md](../reproduce/README.md). The scripts in [reproduce/](../reproduce) expect
+those folder names under `work_dirs/`.
 
 The VoD configs of DopFusion read the motion labels in `data/vod_motion_labels` for the losses of
-the motion-state head and the residual velocity head (Section III-C); the TJ4DRadSet configs do not
+the motion-state head and the residual velocity head (Section III-C). The TJ4DRadSet configs do not
 use motion labels. GPU training is not deterministic, so a retrained run differs from the paper's
 run with the same seed.
 
@@ -44,11 +33,14 @@ python tools/test.py configs/dopfusion/dopfusion_vod.py \
     --checkpoint work_dirs/dopfusion_vod_run1/epoch_40.pth --work-dir work_dirs/test
 ```
 
-`tools/test.py` scores the predictions with the official evaluation code of the dataset and
-prints the AP of each class, for the entire annotated area and the driving corridor on VoD and for
-each difficulty level on TJ4DRadSet. On VoD each DopFusion detection also carries a radial
-velocity (`velocities`) and a motion-state score (`moving_scores`). Add
-`--output_detsample_dir DIR` to save the detections. The motion-state results of the paper come
+`tools/test.py` scores the predictions with the official evaluation code of the dataset and prints
+the AP of each class, for the entire annotated area and the driving corridor on VoD and for each
+difficulty level on TJ4DRadSet. Each DopFusion detection also carries a radial velocity
+(`velocities`) and a motion-state score (`moving_scores`). The radial velocity is a vector in the
+x-y plane of the radar frame, along the line from the radar to the box center. It is zero when no
+radar point lies within the box footprint scaled by 1.2. On TJ4DRadSet, which has no motion labels,
+the motion-state head is not trained, so `moving_scores` there are not motion-state probabilities.
+Add `--output_detsample_dir DIR` to save the detections. The motion-state results of the paper come
 from the head refitted after training (Table 5, [evaluation/](../evaluation)), so they differ from
 `moving_scores`.
 
