@@ -55,7 +55,8 @@ python evaluation/predict_checkpoints.py configs/mssf_pp/mssf_pp_tj4d_5ch.py \
 ```
 
 GPU computation is not deterministic, so retrained runs differ from those of the paper, and
-repeated inference with one checkpoint can change scores in the last digits. The official
-evaluation in this repository computes rotated IoU as the VoD devkit does. The official and strict
-AP in the paper were computed with an earlier implementation, so they can differ slightly from what
-these scripts print.
+repeated inference with one checkpoint can change scores in the last digits. The Moving AP of cars
+varies most between runs, because the validation split contains few moving cars, and a single run
+can fall outside the range of the paper's three seeds. The official evaluation in this repository
+computes rotated IoU as the VoD devkit does. The official and strict AP in the paper were computed
+with an earlier implementation, so they can differ slightly from what these scripts print.
