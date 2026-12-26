@@ -1,4 +1,5 @@
 # Copyright (c) OpenMMLab. All rights reserved.
+# Modified by Jongseok Min in 2026 for DopFusion. See NOTICE for the licenses.
 #####################
 # Based on https://github.com/hongzhenwang/RRPN-revise
 # Licensed under The MIT License

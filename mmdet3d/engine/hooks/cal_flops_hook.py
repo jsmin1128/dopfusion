@@ -1,3 +1,4 @@
+# Modified by Jongseok Min in 2026 for DopFusion. See NOTICE for the licenses.
 from typing import Sequence
 import prettytable
 import torch

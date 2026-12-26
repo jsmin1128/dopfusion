@@ -1,0 +1,359 @@
+MSSF CUSTOM LICENSE
+Version 1.0
+
+Copyright (c) MSSF Rights Holders. All rights reserved except as expressly
+granted under this License.
+
+The MSSF Work is made available by the University of Science and
+Technology of China (USTC) and the other MSSF rights holders, each acting
+only within the scope of the rights it owns or is authorized to license.
+
+This is a custom source-available license. It differs from the Apache
+License, Version 2.0, and is not an OSI-approved open source license.
+
+This License applies only to the MSSF source code, scripts,
+configuration files, documentation, and pretrained model weights or
+checkpoints that are expressly identified as being distributed under
+this License ("the Work"). Third-party software, libraries, datasets,
+annotations, pretrained models, and other materials are excluded unless
+their respective rights holders have expressly authorized their
+inclusion.
+
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+1.  Definitions
+
+1.1. "License" means the terms and conditions set out in this document.
+
+1.2. "Licensor" means USTC and the other MSSF software and model rights
+holders identified in the project's official rights records, each only
+to the extent of the rights that party owns or is authorized to license.
+
+1.3. "You" means an individual or Legal Entity exercising permissions
+granted by this License.
+
+1.4. "Legal Entity" means a company or other organization with a separate
+legal identity under applicable law. A parent company, subsidiary, or
+affiliate with its own separate legal identity is a separate Legal Entity.
+
+1.5. "Source" form means the preferred form for making modifications,
+including source code, documentation source, and configuration files.
+
+1.6. "Object" form means any form resulting from mechanical
+transformation or translation of a Source form, including compiled
+object code, generated documentation, and other media types.
+
+1.7. "Work" means the MSSF source code, scripts, configuration files,
+documentation, and pretrained model weights or checkpoints that are
+expressly identified by the Licensors as being distributed under this
+License. The Work does not include Third-Party Materials.
+
+1.8. "Derivative Works" means any work, whether in Source or Object
+form, that is based on or derived from the Work and for which the
+editorial revisions, annotations, elaborations, or other modifications
+represent, as a whole, an original work of authorship. Derivative Works
+do not include works that remain separable from, or merely link (or bind
+by name) to the interfaces of, the Work and Derivative Works thereof.
+
+1.9. "Contribution" means any work of authorship, including the original
+version of the Work and any modifications or additions to that Work or
+Derivative Works thereof, that is intentionally submitted to a Licensor
+for inclusion in the Work by the copyright owner or by an individual or
+Legal Entity authorized to submit on behalf of the copyright owner. For
+purposes of this definition, "submitted" means any form of electronic,
+verbal, or written communication sent to a Licensor or its
+representatives, including communication on electronic mailing lists,
+source-code control systems, and issue-tracking systems managed by, or
+on behalf of, the Licensor for the purpose of discussing and improving
+the Work, but excluding communication that is conspicuously marked or
+otherwise designated in writing by the copyright owner as "Not a
+Contribution."
+
+1.10. "Contributor" means a Licensor and any individual or Legal Entity
+on behalf of whom a Contribution has been received by a Licensor and
+subsequently incorporated within the Work.
+
+1.11. "Third-Party Materials" means any software, code, libraries,
+datasets, annotations, pretrained models, model weights, or other
+materials owned or licensed by a person other than the Licensors and not
+expressly relicensed under this License.
+
+1.12. "Commercial Organization" means a company or other Legal Entity
+that conducts business or commercial activities. A Commercial
+Organization remains a Commercial Organization when it uses the Work for
+internal research, development, testing, or evaluation, whether or not
+that activity immediately generates revenue.
+
+1.13. "First Use" means the first actual execution, testing, evaluation,
+modification, integration, deployment, or other operational use of the Work
+by or on behalf of a Commercial Organization in reliance on this License.
+Merely viewing, browsing, or downloading the Work without actually using it
+does not constitute First Use.
+
+2.  Grant of Copyright License
+
+Subject to the terms and conditions of this License, each Contributor grants
+You, to the extent of the rights that Contributor owns or is authorized to
+license, a perpetual, worldwide, non-exclusive, no-charge, royalty-free,
+irrevocable (except as provided in Section 10.9) license to use, reproduce,
+prepare Derivative Works of, publicly display, publicly perform, sublicense,
+and distribute the Work and such Derivative Works in Source or Object form.
+
+This License permits both academic and commercial use. You may use the
+Work, modify it, incorporate it into products, systems, and services,
+and offer or sell Your own products and services that incorporate or are
+based on the Work.
+
+You are not required by this License to publish, disclose, or otherwise
+make available the Source code of Your modifications or Derivative
+Works.
+
+The rights granted under this Section are subject to the redistribution
+requirements in Section 4 and the Commercial Use Notification
+requirement in Section 10.
+
+3.  Grant of Patent License
+
+3.1. General Contributor Patent License. Subject to this License, each
+Contributor grants You a perpetual, worldwide, non-exclusive, no-charge,
+royalty-free, irrevocable (except as provided in this Section and Section
+10.9) patent license to make, have made, use, offer to sell, sell, import,
+and otherwise transfer the Work, but only for patent claims that the
+Contributor is legally entitled to license and that are necessarily
+infringed by that Contributor's Contribution alone or by the combination of
+that Contribution with the Work to which it was submitted.
+
+3.2. USTC Patent License. Within the scope of its institutional
+authorization for this License, USTC, as the patent owner, grants You a
+non-exclusive, no-charge, royalty-free patent license under Chinese
+invention patent CN 117542010 B, in mainland China, for the term of the
+relevant patent rights. This grant covers only patent claims that USTC is
+authorized to license, and only to the extent necessary to use, modify,
+distribute, or commercially exploit the Work and its Derivative Works. It
+permits making, having made, using, offering for sale, selling, and
+importing products, and using the patented method, within that scope.
+
+This grant is subject to Sections 3.3 and 10.9. It does not grant a general
+right to practice the patented technology independently of the Work or any
+rights under foreign patents by virtue of this specific grant. Any required
+institutional authorization or procedure must be completed for this grant to
+take effect.
+
+3.3. Patent Litigation. If You institute patent litigation against any
+entity (including a cross-claim or counterclaim in a lawsuit) alleging that
+the Work or a Contribution incorporated into the Work constitutes direct or
+contributory patent infringement, the patent licenses granted to You under
+this License for the Work terminate as of the date such litigation is filed.
+
+4.  Redistribution
+
+You may reproduce and distribute copies of the Work or Derivative Works
+in any medium, with or without modifications, and in Source or Object
+form, provided that You:
+
+(a) give any other recipients of the Work or Derivative Works a copy of
+    this License; and
+
+(b) cause any modified files to carry prominent notices stating that You
+    changed the files; and
+
+(c) retain, in the Source form of any Derivative Works that You
+    distribute, all copyright, patent, trademark, and attribution
+    notices from the Source form of the Work, excluding those notices
+    that do not pertain to any part of the Derivative Works; and
+
+(d) if the Work includes a "NOTICE" text file as part of its
+    distribution, then any Derivative Works that You distribute must
+    include a readable copy of the attribution notices contained within
+    such NOTICE file, excluding those notices that do not pertain to any
+    part of the Derivative Works, in at least one of the following
+    places: within a NOTICE text file distributed as part of the
+    Derivative Works; within the Source form or documentation, if
+    provided along with the Derivative Works; or within a display
+    generated by the Derivative Works, if and wherever such third-party
+    notices normally appear; and
+
+(e) do not state or imply that the Licensors endorse Your Derivative
+    Works without the prior written permission of the relevant Licensor.
+
+You may add Your own copyright statement to Your modifications and may
+provide additional or different license terms and conditions for use,
+reproduction, or distribution of Your modifications, or for any
+Derivative Works as a whole, provided that Your use, reproduction, and
+distribution of the Work otherwise complies with this License.
+
+Recipients of the original Work remain entitled to use it under this
+License, subject to its terms. Nothing in this Section requires You to
+publish or disclose the Source code of Your modifications or Derivative
+Works.
+
+5.  Submission of Contributions
+
+Unless You explicitly state otherwise, any Contribution intentionally
+submitted by You for inclusion in the Work to the Licensors shall be
+under the terms and conditions of this License, without any additional
+terms or conditions.
+
+Notwithstanding the above, nothing herein shall supersede or modify the
+terms of any separate written agreement You may have executed with the
+Licensors regarding such Contributions.
+
+6.  Trademarks
+
+This License does not grant permission to use the trade names,
+trademarks, service marks, logos, or product names of the Licensors,
+except as required for reasonable and customary use in describing the
+origin of the Work and reproducing the content of any NOTICE file.
+
+7.  Disclaimer of Warranty
+
+Unless required by applicable law or agreed to in writing, the Licensors
+provide the Work (and each Contributor provides its Contributions) on an
+"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+express or implied, including, without limitation, any warranties or
+conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+PARTICULAR PURPOSE.
+
+You are solely responsible for determining the appropriateness of using
+or redistributing the Work and assume any risks associated with Your
+exercise of permissions under this License.
+
+8.  Limitation of Liability
+
+In no event and under no legal theory, whether in tort (including
+negligence), contract, or otherwise, unless required by applicable law
+or agreed to in writing, shall any Licensor or Contributor be liable to
+You for damages, including any direct, indirect, special, incidental, or
+consequential damages of any character arising as a result of this
+License or out of the use or inability to use the Work, including but
+not limited to damages for loss of goodwill, work stoppage, computer
+failure or malfunction, or any and all other commercial damages or
+losses, even if such Licensor or Contributor has been advised of the
+possibility of such damages.
+
+9.  Accepting Warranty or Additional Liability
+
+While redistributing the Work or Derivative Works thereof, You may
+choose to offer, and charge a fee for, acceptance of support, warranty,
+indemnity, or other liability obligations and/or rights consistent with
+this License. However, in accepting such obligations, You may act only
+on Your own behalf and on Your sole responsibility, not on behalf of any
+other Licensor or Contributor, and only if You agree to indemnify,
+defend, and hold each Licensor and Contributor harmless for any
+liability incurred by, or claims asserted against, such Licensor or
+Contributor by reason of Your accepting any such warranty or additional
+liability.
+
+10. Commercial Use Notification
+
+10.1. Notification Requirement. Any Commercial Organization that makes
+First Use of the Work must notify the MSSF contacts by email within
+thirty (30) calendar days after its First Use. This requirement applies
+to internal research and development, technical evaluation, testing,
+modification, product development, integration, deployment, operation,
+and other actual use by or on behalf of the Commercial Organization,
+whether or not the use generates revenue.
+
+10.2. Notification Recipients. The notification email must be sent as
+follows:
+
+To: junliu@ustc.edu.cn
+Cc: liuhs3@mail.ustc.edu.cn
+Subject: MSSF Commercial Use Notification
+
+10.3. Information Required. The notification must contain only:
+
+(a) the legal name of the Commercial Organization; and
+(b) one contact email address for that organization.
+
+No product name, product description, project details, customer
+information, technical information, business model, revenue information,
+source code, modifications, or other confidential business information
+is required.
+
+10.4. One-Time Notification. Only one notification is required per Legal
+Entity, regardless of the number of teams, projects, products, or
+applications using the Work. A separate Legal Entity must provide its
+own notification.
+
+10.5. No Approval or Fee. The notification is solely for usage-record
+and research-impact tracking purposes. It is not an application for
+permission or approval. Commercial use remains free of charge. No
+license fee, royalty, or other payment is required solely because of
+commercial use.
+
+10.6. Exemption. Individuals using the Work for personal, non-commercial
+purposes and educational or research institutions using the Work solely
+for non-commercial academic research are not subject to the notification
+requirement in this Section. A company or other Commercial Organization
+is subject to the notification requirement even if its use is internal
+research, testing, or evaluation.
+
+10.7. Confidentiality. The Licensors will use the organization name and
+contact email only for administering this License, maintaining MSSF
+usage records, and communicating about MSSF. The Licensors will not
+publicly disclose the organization's identity or contact email without
+its consent, except where disclosure is required by law.
+
+10.8. Earlier Licenses. This Section applies to organizations exercising
+rights under this License. It does not retroactively change rights already
+granted under any separate, valid license. An organization previously using
+the Work that begins to rely on this License must notify the MSSF contacts
+within thirty (30) calendar days of its First Use under this License, unless
+it has already provided the required notification.
+
+10.9. Failure to Notify. Failure to provide the notification required by
+this Section within the applicable period constitutes a material breach
+of this License. The Licensors may give the Commercial Organization
+written notice describing the breach. The organization will have thirty
+(30) calendar days after receiving that notice to provide the required
+notification. If it fails to do so within that cure period, the rights
+granted to that organization under this License may be terminated by
+written notice from the Licensors. Termination under this Section does
+not automatically terminate the rights of other recipients who are
+complying with this License.
+
+11. Academic Citation
+
+If You publish a scholarly paper, article, thesis, or other academic
+work that materially uses, evaluates, or reports results obtained
+through the Work, You are requested to cite the original MSSF paper
+using the citation information below. This citation request is intended
+to support proper academic attribution and is not a separate condition
+of the copyright or patent license.
+
+Liu, H., Liu, J., Jiang, G., and Jin, X. "MSSF: A 4D Radar and Camera
+Fusion Framework With Multi-Stage Sampling for 3D Object Detection in
+Autonomous Driving." IEEE Transactions on Intelligent Transportation
+Systems, vol. 26, no. 6, 2025, pp. 8641--8656. DOI:
+10.1109/TITS.2025.3554313.
+
+END OF TERMS AND CONDITIONS
+
+APPENDIX -- HOW TO APPLY THIS LICENSE TO THE MSSF WORK
+
+To apply this License, include a copy of this License in the
+distribution, normally in a file named "LICENSE".
+
+For source files, the following notice may be used, in addition to any
+applicable existing copyright or attribution notices:
+
+Copyright (c) MSSF Rights Holders.
+Licensed under the MSSF Custom License, Version 1.0.
+You may not use this file except in compliance with the License.
+A copy of the License is available in the LICENSE file in the MSSF
+repository.
+
+The Work is provided on an "AS IS" basis, without warranties or
+conditions of any kind, either express or implied. See the License for
+the specific language governing permissions and limitations.
+
+THIRD-PARTY MATERIALS
+
+This License applies only to the MSSF Work identified by the Licensors.
+Third-party code, libraries, datasets, annotations, pretrained models,
+model weights, and other third-party materials remain subject to their
+own licenses and terms. They are not included in the Work unless their
+respective rights holders have expressly authorized their inclusion
+under this License. Users must obtain and comply with the applicable
+third-party terms.

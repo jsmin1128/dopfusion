@@ -1,6 +1,7 @@
 # MSSF-PP baseline on View-of-Delft, as released with the MSSF checkpoints.
 # The paper trains three runs: without a fixed seed and with
 # --cfg-options randomness.seed=1 and randomness.seed=2.
+# The MSSF parts are under the MSSF Custom License v1.0 (LICENSE_MSSF).
 
 point_cloud_range = [0, -25.6, -3, 51.2, 25.6, 2]
 voxel_size = [0.16, 0.16, 5]

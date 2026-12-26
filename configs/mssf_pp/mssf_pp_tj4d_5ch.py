@@ -3,6 +3,7 @@
 # nine-channel training/velodyne_reduced that tools/create_data.py writes from the
 # output of tools/dataset_converters/prepare_tj4d.py.
 # The paper trains one run with --cfg-options randomness.seed=1.
+# The MSSF parts are under the MSSF Custom License v1.0 (LICENSE_MSSF).
 
 point_cloud_range = [0, -39.68, -4, 69.12, 39.68, 2]
 voxel_size = [0.16, 0.16, 6]

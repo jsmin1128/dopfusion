@@ -2,6 +2,8 @@
 # Points are in the seven-channel layout of tools/dataset_converters/convert_tj4d_7ch.py.
 # TJ4DRadSet has no motion labels, so only detection is trained and evaluated.
 # The paper trains one run with --cfg-options randomness.seed=1.
+# Based on the MSSF-PP config released with the MSSF checkpoints.
+# The MSSF parts are under the MSSF Custom License v1.0 (LICENSE_MSSF).
 
 point_cloud_range = [0, -39.68, -4, 69.12, 39.68, 2]
 voxel_size = [0.16, 0.16, 6]

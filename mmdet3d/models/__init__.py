@@ -1,4 +1,5 @@
 # Copyright (c) OpenMMLab. All rights reserved.
+# Modified by Jongseok Min in 2026 for DopFusion. See NOTICE for the licenses.
 from mmdet3d.models.layers.fusion_layers import *  # noqa: F401,F403
 from .backbones import *  # noqa: F401,F403
 from .data_preprocessors import *  # noqa: F401,F403

@@ -4,11 +4,12 @@ Copyright 2026 Jongseok Min
 This repository is a fork of MSSF (https://github.com/EricLiuhhh/MSSF)
 by Hongsi Liu, Jun Liu, Guangfeng Jiang, and Xin Jin.
 
-MSSF has no license yet. The owner of the MSSF repository supports releasing
-the DopFusion code together with MSSF, with attribution, while the MSSF
-license is under review:
-https://github.com/EricLiuhhh/MSSF/issues/5#issuecomment-7159588667
-The MSSF code in this repository will follow that license once it is published.
+The MSSF code is Copyright (c) MSSF Rights Holders and licensed under the MSSF
+Custom License, Version 1.0 (LICENSE_MSSF). Commercial organizations must notify
+the MSSF contacts by email within 30 days of their first use (Section 10).
+
+The code added by DopFusion is licensed under the Apache License, Version 2.0
+(LICENSE).
 
 MSSF builds on MMDetection3D (https://github.com/open-mmlab/mmdetection3d),
 Copyright 2018-2019 Open-MMLab, licensed under the Apache License, Version 2.0.
@@ -17,6 +18,13 @@ mmdet3d/evaluation/functional/kitti_utils/rotate_iou.py follows the CPU port in
 the View-of-Delft dataset devkit (https://github.com/tudelft-iv/view-of-delft-dataset),
 licensed under the Apache License, Version 2.0. The original code is from
 https://github.com/hongzhenwang/RRPN-revise (MIT License).
+
+These configs are based on the configs released with the MSSF checkpoints. The
+parts taken from them are under the MSSF Custom License:
+  configs/mssf_pp/mssf_pp_vod.py
+  configs/mssf_pp/mssf_pp_tj4d_5ch.py
+  configs/dopfusion/dopfusion_vod.py
+  configs/dopfusion/dopfusion_tj4d.py
 
 DopFusion adds the following files and folders:
   configs/dopfusion/
@@ -29,9 +37,9 @@ DopFusion adds the following files and folders:
   reproduce/
   docs/
   requirements/
-  README.md, README_ko.md, LICENSE, NOTICE, .gitignore
+  README.md, README_ko.md, LICENSE, LICENSE_MSSF, NOTICE, .gitignore
 
-DopFusion changes these MSSF files:
+DopFusion changes these MSSF files, as noted at the top of each file:
   mmdet3d/__init__.py
   mmdet3d/models/__init__.py
   mmdet3d/models/detectors/voxelnet_fuse.py

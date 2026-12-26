@@ -169,9 +169,8 @@ This work was supported by Korea Institute for Advancement of Technology (KIAT) 
 ## 라이선스
 
 DopFusion이 더한 코드는 [Apache License 2.0](LICENSE)으로 공개합니다. 이 저장소는 MSSF를 포크한 것이고,
-MSSF는 MMDetection3D(Apache License 2.0)를 바탕으로 합니다. MSSF는 아직 라이선스가 없습니다. MSSF 라이선스는
-검토 중이며, MSSF 저장소 소유자는 출처 표시를 조건으로 이 코드를 MSSF와 함께 공개하는 것을 지지한다고
-밝혔습니다([이슈 댓글](https://github.com/EricLiuhhh/MSSF/issues/5#issuecomment-7159588667)). 이 저장소의
-MSSF 코드는 MSSF 라이선스가 공개되면 그 조건을 따릅니다. DopFusion이 더하거나 바꾼 것은 [NOTICE](NOTICE)에
-적었습니다. 구조 그림은 논문의 그림 1이며 CC BY 4.0으로 게재되었습니다. 데이터셋은 이 저장소에 들어 있지
-않으며 각 데이터셋의 라이선스를 따릅니다. 
+MSSF 코드는 [MSSF Custom License v1.0](LICENSE_MSSF)을 따릅니다. 이 라이선스는 학술 이용과 상업적 이용을 모두
+무료로 허용하지만, 영리 조직은 처음 사용한 날부터 30일 안에 MSSF 연락처로 이메일을 보내 알려야 합니다(10조).
+MSSF의 바탕인 MMDetection3D 코드에는 Apache License 2.0이 그대로 적용됩니다. DopFusion이 더하거나 바꾼 것은
+[NOTICE](NOTICE)에 적었습니다. 구조 그림은 논문의 그림 1이며 CC BY 4.0으로 게재되었습니다. 데이터셋은 이 저장소에
+들어 있지 않으며 각 데이터셋의 라이선스를 따릅니다.
