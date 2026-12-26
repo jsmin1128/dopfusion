@@ -180,7 +180,9 @@ This work was supported by Korea Institute for Advancement of Technology (KIAT) 
 The code added by DopFusion is released under the [Apache License 2.0](LICENSE). This repository
 is a fork of MSSF, and the MSSF code in it is under the [MSSF Custom License v1.0](LICENSE_MSSF).
 That license allows academic and commercial use free of charge, but a commercial organization must
-notify the MSSF contacts by email within 30 days of its first use (Section 10). MSSF builds on
-MMDetection3D, whose code stays under the Apache License 2.0. [NOTICE](NOTICE) lists what DopFusion
-adds and changes. The architecture figure is Fig. 1 of the paper, published under CC BY 4.0. The
-datasets are not part of this repository and keep their own licenses.
+notify the MSSF contacts by email within 30 days of its first use (Section 10). It is not an
+OSI-approved license, so the repository as a whole is not under the Apache License. MSSF builds on
+MMDetection3D, whose code stays under the Apache License 2.0. The licenses of the KITTI evaluation,
+rotated IoU and Lovasz loss code are in [LICENSE_THIRD_PARTY](LICENSE_THIRD_PARTY). [NOTICE](NOTICE)
+lists what DopFusion adds and changes. The architecture figure is Fig. 1 of the paper, published
+under CC BY 4.0. The datasets are not part of this repository and keep their own licenses.

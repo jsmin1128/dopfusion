@@ -1,4 +1,5 @@
 # Copyright (c) OpenMMLab. All rights reserved.
+# Modified by Jongseok Min in 2026 for DopFusion. See NOTICE for the licenses.
 import os
 import platform
 import shutil
@@ -206,14 +207,13 @@ if __name__ == '__main__':
         include_package_data=True,
         classifiers=[
             'Development Status :: 5 - Production/Stable',
-            'License :: OSI Approved :: Apache Software License',
             'Operating System :: OS Independent',
             'Programming Language :: Python :: 3',
             'Programming Language :: Python :: 3.7',
             'Programming Language :: Python :: 3.8',
             'Programming Language :: Python :: 3.9',
         ],
-        license='Apache License 2.0',
+        license='Apache License 2.0 and MSSF Custom License v1.0',
         install_requires=parse_requirements('requirements/runtime.txt'),
         extras_require={
             'all': parse_requirements('requirements.txt'),

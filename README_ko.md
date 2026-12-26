@@ -171,6 +171,8 @@ This work was supported by Korea Institute for Advancement of Technology (KIAT) 
 DopFusion이 더한 코드는 [Apache License 2.0](LICENSE)으로 공개합니다. 이 저장소는 MSSF를 포크한 것이고,
 MSSF 코드는 [MSSF Custom License v1.0](LICENSE_MSSF)을 따릅니다. 이 라이선스는 학술 이용과 상업적 이용을 모두
 무료로 허용하지만, 영리 조직은 처음 사용한 날부터 30일 안에 MSSF 연락처로 이메일을 보내 알려야 합니다(10조).
-MSSF의 바탕인 MMDetection3D 코드에는 Apache License 2.0이 그대로 적용됩니다. DopFusion이 더하거나 바꾼 것은
-[NOTICE](NOTICE)에 적었습니다. 구조 그림은 논문의 그림 1이며 CC BY 4.0으로 게재되었습니다. 데이터셋은 이 저장소에
-들어 있지 않으며 각 데이터셋의 라이선스를 따릅니다.
+OSI 승인 라이선스가 아니므로 저장소 전체가 Apache License인 것은 아닙니다. MSSF의 바탕인 MMDetection3D
+코드에는 Apache License 2.0이 그대로 적용됩니다. KITTI 평가, 회전 IoU, Lovasz loss 코드의 라이선스는
+[LICENSE_THIRD_PARTY](LICENSE_THIRD_PARTY)에 있습니다. DopFusion이 더하거나 바꾼 것은 [NOTICE](NOTICE)에
+적었습니다. 구조 그림은 논문의 그림 1이며 CC BY 4.0으로 게재되었습니다. 데이터셋은 이 저장소에 들어 있지
+않으며 각 데이터셋의 라이선스를 따릅니다.

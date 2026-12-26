@@ -17,7 +17,11 @@ Copyright 2018-2019 Open-MMLab, licensed under the Apache License, Version 2.0.
 mmdet3d/evaluation/functional/kitti_utils/rotate_iou.py follows the CPU port in
 the View-of-Delft dataset devkit (https://github.com/tudelft-iv/view-of-delft-dataset),
 licensed under the Apache License, Version 2.0. The original code is from
-https://github.com/hongzhenwang/RRPN-revise (MIT License).
+https://github.com/hongzhenwang/RRPN-revise (MIT License, with a notification that
+limits the RRPN source code to research use).
+
+LICENSE_THIRD_PARTY has the license texts of RRPN-revise, kitti-object-eval-python
+and LovaszSoftmax, and lists the files based on them.
 
 These configs are based on the configs released with the MSSF checkpoints. The
 parts taken from them are under the MSSF Custom License:
@@ -37,7 +41,8 @@ DopFusion adds the following files and folders:
   reproduce/
   docs/
   requirements/
-  README.md, README_ko.md, LICENSE, LICENSE_MSSF, NOTICE, .gitignore
+  README.md, README_ko.md, LICENSE, LICENSE_MSSF, LICENSE_THIRD_PARTY, NOTICE,
+  .gitignore
 
 DopFusion changes these MSSF files, as noted at the top of each file:
   mmdet3d/__init__.py
@@ -46,6 +51,7 @@ DopFusion changes these MSSF files, as noted at the top of each file:
   mmdet3d/engine/hooks/cal_flops_hook.py
   mmdet3d/evaluation/functional/kitti_utils/rotate_iou.py
   tools/test.py
+  setup.py
 
 DopFusion removes the compiled Python files (.pyc) tracked in the MSSF repository.
 
